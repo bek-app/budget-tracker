@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 import Link from "next/link";
 
 function EyeIcon({ open }: { open: boolean }) {
@@ -28,6 +29,7 @@ interface UserProfile {
 
 export default function ProfilePage() {
   const router = useRouter();
+  const { update } = useSession();
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -68,6 +70,7 @@ export default function ProfilePage() {
       if (res.ok) {
         setProfile(data);
         setName(data.name);
+        await update({ name: data.name });
         setNameMsg({ ok: true, text: "Есім сәтті сақталды" });
       } else {
         setNameMsg({ ok: false, text: data.error });
