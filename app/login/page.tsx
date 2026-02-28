@@ -41,7 +41,7 @@ function LoginForm() {
         redirect: false,
       });
       if (res?.error) {
-        setError("Email немесе пароль қате, немесе email расталмаған");
+        setError("Email немесе пароль қате");
       } else {
         router.push("/");
         router.refresh();
