@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect, useCallback } from "react";
 import { useSession, signOut } from "next-auth/react";
+import Link from "next/link";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell, Legend,
@@ -226,15 +227,24 @@ export default function Home() {
           <div>
             <h1 className="text-2xl font-bold text-slate-800">Бюджет трекер</h1>
             {session?.user?.name && (
-              <p className="text-slate-500 text-sm mt-0.5">{session.user.name}</p>
+              <Link href="/profile" className="text-slate-500 text-sm mt-0.5 hover:text-blue-500 transition-colors">
+                {session.user.name}
+              </Link>
             )}
           </div>
-          <button
-            onClick={() => signOut({ callbackUrl: "/login" })}
-            className="text-sm text-slate-400 hover:text-red-500 transition-colors px-3 py-1.5 rounded-xl hover:bg-red-50"
-          >
-            Шығу
-          </button>
+          <div className="flex items-center gap-2">
+            <Link href="/profile"
+              className="w-8 h-8 flex items-center justify-center rounded-full bg-blue-100 text-blue-600 text-sm font-bold hover:bg-blue-200 transition-colors"
+              title="Профиль">
+              {session?.user?.name?.[0]?.toUpperCase() ?? "?"}
+            </Link>
+            <button
+              onClick={() => signOut({ callbackUrl: "/login" })}
+              className="text-sm text-slate-400 hover:text-red-500 transition-colors px-3 py-1.5 rounded-xl hover:bg-red-50"
+            >
+              Шығу
+            </button>
+          </div>
         </div>
 
         {/* Month selector */}

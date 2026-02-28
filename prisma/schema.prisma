@@ -7,18 +7,39 @@ datasource db {
 }
 
 model User {
-  id           String        @id @default(cuid())
-  email        String        @unique
-  name         String
-  password     String
-  createdAt    DateTime      @default(now())
-  transactions Transaction[]
+  id                  String               @id @default(cuid())
+  email               String               @unique
+  name                String
+  password            String
+  emailVerified       Boolean              @default(false)
+  createdAt           DateTime             @default(now())
+  transactions        Transaction[]
+  verificationCodes   VerificationCode[]
+  passwordResetTokens PasswordResetToken[]
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model VerificationCode {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  code      String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
 }
 
 model Category {
   id           String        @id @default(cuid())
   name         String
-  type         String        // "income" | "expense"
+  type         String
   createdAt    DateTime      @default(now())
   transactions Transaction[]
 
@@ -29,7 +50,7 @@ model Transaction {
   id         String   @id @default(cuid())
   title      String
   amount     Float
-  type       String   // "income" | "expense"
+  type       String
   categoryId String
   category   Category @relation(fields: [categoryId], references: [id])
   userId     String

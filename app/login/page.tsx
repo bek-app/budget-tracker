@@ -1,12 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const verified = searchParams.get("verified") === "1";
+
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -22,7 +25,7 @@ export default function LoginPage() {
         redirect: false,
       });
       if (res?.error) {
-        setError("Email немесе пароль қате");
+        setError("Email немесе пароль қате, немесе email расталмаған");
       } else {
         router.push("/");
         router.refresh();
@@ -41,11 +44,19 @@ export default function LoginPage() {
         </div>
 
         <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+          {verified && (
+            <div className="mb-4 text-green-700 bg-green-50 rounded-xl px-4 py-2.5 text-sm text-center">
+              ✓ Email расталды! Енді кіре аласыз.
+            </div>
+          )}
+
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="text-sm font-medium text-slate-600 block mb-1.5">Email</label>
               <input
                 type="email"
+                name="email"
+                autoComplete="email"
                 value={form.email}
                 onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
                 placeholder="email@example.com"
@@ -57,6 +68,8 @@ export default function LoginPage() {
               <label className="text-sm font-medium text-slate-600 block mb-1.5">Пароль</label>
               <input
                 type="password"
+                name="password"
+                autoComplete="current-password"
                 value={form.password}
                 onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
                 placeholder="••••••"
@@ -78,14 +91,29 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <p className="text-center text-sm text-slate-500 mt-4">
-            Аккаунт жоқ па?{" "}
-            <Link href="/register" className="text-blue-600 hover:underline font-medium">
-              Тіркелу
-            </Link>
-          </p>
+          <div className="mt-4 space-y-2 text-center text-sm text-slate-500">
+            <p>
+              <Link href="/forgot-password" className="text-blue-600 hover:underline font-medium">
+                Парольді ұмыттыңыз ба?
+              </Link>
+            </p>
+            <p>
+              Аккаунт жоқ па?{" "}
+              <Link href="/register" className="text-blue-600 hover:underline font-medium">
+                Тіркелу
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </main>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense>
+      <LoginForm />
+    </Suspense>
   );
 }

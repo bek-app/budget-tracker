@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
+import { sendVerificationCode } from "@/lib/email";
+
+function generateCode() {
+  return String(Math.floor(100000 + Math.random() * 900000));
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -20,7 +25,17 @@ export async function POST(req: NextRequest) {
       data: { email: email.trim(), name: name.trim(), password: hashed },
     });
 
-    return NextResponse.json({ id: user.id, email: user.email, name: user.name }, { status: 201 });
+    // 6-таңбалы код, 10 минут жарамды
+    const code = generateCode();
+    const expiresAt = new Date(Date.now() + 10 * 60 * 1000);
+
+    await prisma.verificationCode.create({
+      data: { userId: user.id, code, expiresAt },
+    });
+
+    await sendVerificationCode(user.email, user.name, code);
+
+    return NextResponse.json({ email: user.email }, { status: 201 });
   } catch (err) {
     console.error("[register]", err);
     return NextResponse.json({ error: String(err) }, { status: 500 });

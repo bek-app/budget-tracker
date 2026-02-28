@@ -21,7 +21,8 @@ export default function RegisterPage() {
         body: JSON.stringify(form),
       });
       if (res.ok) {
-        router.push("/login");
+        const data = await res.json();
+        router.push(`/verify?email=${encodeURIComponent(data.email)}`);
       } else {
         const text = await res.text();
         const data = text ? JSON.parse(text) : {};
@@ -46,6 +47,8 @@ export default function RegisterPage() {
               <label className="text-sm font-medium text-slate-600 block mb-1.5">Аты-жөні</label>
               <input
                 type="text"
+                name="name"
+                autoComplete="name"
                 value={form.name}
                 onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
                 placeholder="Арман Сейткали"
@@ -57,6 +60,8 @@ export default function RegisterPage() {
               <label className="text-sm font-medium text-slate-600 block mb-1.5">Email</label>
               <input
                 type="email"
+                name="email"
+                autoComplete="email"
                 value={form.email}
                 onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
                 placeholder="email@example.com"
@@ -68,6 +73,8 @@ export default function RegisterPage() {
               <label className="text-sm font-medium text-slate-600 block mb-1.5">Пароль</label>
               <input
                 type="password"
+                name="password"
+                autoComplete="new-password"
                 value={form.password}
                 onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
                 placeholder="Кемінде 6 таңба"

@@ -34,11 +34,14 @@ async function main() {
   if (!existing) {
     const hashed = await bcrypt.hash("demo1234", 12);
     const user = await prisma.user.create({
-      data: { email: demoEmail, name: "Demo қолданушы", password: hashed },
+      data: { email: demoEmail, name: "Demo қолданушы", password: hashed, emailVerified: true },
     });
     userId = user.id;
   } else {
     userId = existing.id;
+    if (!existing.emailVerified) {
+      await prisma.user.update({ where: { id: userId }, data: { emailVerified: true } });
+    }
   }
 
   // Sample transactions

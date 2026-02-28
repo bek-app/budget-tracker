@@ -6,5 +6,5 @@ const { auth } = NextAuth(authConfig);
 export const proxy = auth;
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|api/register|api/auth).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|api/register|api/verify|api/forgot-password|api/reset-password|api/auth).*)"],
 };

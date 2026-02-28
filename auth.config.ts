@@ -18,7 +18,7 @@ export const authConfig: NextAuthConfig = {
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
       const { pathname } = nextUrl;
-      const isAuthPage = pathname === "/login" || pathname === "/register";
+      const isAuthPage = pathname === "/login" || pathname === "/register" || pathname === "/verify" || pathname === "/forgot-password" || pathname === "/reset-password";
 
       if (isAuthPage) return isLoggedIn ? Response.redirect(new URL("/", nextUrl)) : true;
       return isLoggedIn;
