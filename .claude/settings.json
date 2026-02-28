@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install prisma @prisma/client)",
+      "Bash(npx prisma migrate dev --name init)",
+      "Bash(npx prisma generate)",
+      "Bash(npx tsx prisma/seed.ts)",
+      "Bash(npx next build)"
+    ]
+  }
+}

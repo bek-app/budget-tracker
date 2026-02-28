@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Category {
+  id           String        @id @default(cuid())
+  name         String
+  type         String        // "income" | "expense"
+  createdAt    DateTime      @default(now())
+  transactions Transaction[]
+
+  @@unique([name, type])
+}
+
+model Transaction {
+  id         String   @id @default(cuid())
+  title      String
+  amount     Float
+  type       String   // "income" | "expense"
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+  date       String
+  note       String?
+  createdAt  DateTime @default(now())
+}
