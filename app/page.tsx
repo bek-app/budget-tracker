@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect, useCallback } from "react";
+import { useSession, signOut } from "next-auth/react";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell, Legend,
@@ -16,6 +17,7 @@ function fmtMonth(y: number, m: number) {
 }
 
 export default function Home() {
+  const { data: session } = useSession();
   const [tab, setTab] = useState<Tab>("transactions");
 
   // ── Data ──────────────────────────────────────────────────────────────────
@@ -220,9 +222,19 @@ export default function Home() {
       <div className="max-w-2xl mx-auto space-y-5">
 
         {/* Header */}
-        <div className="text-center pt-4 pb-2">
-          <h1 className="text-2xl font-bold text-slate-800">Бюджет трекер</h1>
-          <p className="text-slate-500 text-sm mt-1">Кіріс және шығыс есебі</p>
+        <div className="flex items-center justify-between pt-4 pb-2">
+          <div>
+            <h1 className="text-2xl font-bold text-slate-800">Бюджет трекер</h1>
+            {session?.user?.name && (
+              <p className="text-slate-500 text-sm mt-0.5">{session.user.name}</p>
+            )}
+          </div>
+          <button
+            onClick={() => signOut({ callbackUrl: "/login" })}
+            className="text-sm text-slate-400 hover:text-red-500 transition-colors px-3 py-1.5 rounded-xl hover:bg-red-50"
+          >
+            Шығу
+          </button>
         </div>
 
         {/* Month selector */}
