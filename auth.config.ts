@@ -19,9 +19,7 @@ export const authConfig: NextAuthConfig = {
       const isLoggedIn = !!auth?.user;
       const { pathname } = nextUrl;
       const isAuthPage = pathname === "/login" || pathname === "/register";
-      const isApiAuth = pathname.startsWith("/api/auth") || pathname === "/api/register";
 
-      if (isApiAuth) return true;
       if (isAuthPage) return isLoggedIn ? Response.redirect(new URL("/", nextUrl)) : true;
       return isLoggedIn;
     },

@@ -23,8 +23,9 @@ export default function RegisterPage() {
       if (res.ok) {
         router.push("/login");
       } else {
-        const data = await res.json();
-        setError(data.error);
+        const text = await res.text();
+        const data = text ? JSON.parse(text) : {};
+        setError(data.error || "Тіркелу кезінде қате орын алды");
       }
     } finally {
       setLoading(false);
